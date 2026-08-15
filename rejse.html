@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FiveM Ansøgninger</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    background: #101827;
+    border-bottom: 1px solid #26334d;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #dce6f7;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #4da3ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(180deg, #15233e, #080d18);
+}
+
+.hero span {
+    color: #4da3ff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin: 15px 0;
+}
+
+.hero p {
+    color: #aebbd0;
+    max-width: 700px;
+    margin: auto;
+    font-size: 17px;
+}
+
+section {
+    max-width: 1150px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+.roles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.role {
+    background: #111a2c;
+    border: 1px solid #293752;
+    border-radius: 16px;
+    padding: 25px;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.role:hover {
+    transform: translateY(-4px);
+    border-color: #4da3ff;
+}
+
+.role h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.role p {
+    color: #aebbd0;
+    line-height: 1.6;
+    flex: 1;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-weight: bold;
+}
+
+.apply-btn {
+    background: #2563eb;
+    color: white;
+    margin-top: 20px;
+}
+
+.apply-btn:hover {
+    background: #1d4ed8;
+}
+
+.panel {
+    background: #111a2c;
+    border: 1px solid #293752;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+form {
+    display: grid;
+    gap: 17px;
+}
+
+label {
+    display: grid;
+    gap: 7px;
+    color: #dce6f7;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    background: #080d18;
+    color: white;
+    border: 1px solid #34445f;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit {
+    background: #16a34a;
+    color: white;
+}
+
+.submit:hover {
+    background: #15803d;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.admin-login {
+    max-width: 500px;
+    margin: auto;
+}
+
+.admin-tools {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.admin-tools button {
+    background: #263652;
+    color: white;
+}
+
+.application {
+    background: #0b1323;
+    border: 1px solid #2b3b57;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.application h3 {
+    margin-bottom: 8px;
+}
+
+.application p {
+    color: #c0ccde;
+    margin: 8px 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.waiting {
+    background: #5a4608;
+    color: #ffe08a;
+}
+
+.accepted {
+    background: #075c35;
+    color: #8affbd;
+}
+
+.rejected {
+    background: #651d28;
+    color: #ff9ca8;
+}
+
+.application-text {
+    white-space: pre-wrap;
+    color: #b8c5d8;
+    line-height: 1.5;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.accept {
+    background: #16a34a;
+    color: white;
+}
+
+.reject {
+    background: #dc2626;
+    color: white;
+}
+
+.logout {
+    background: #374151 !important;
+}
+
+.back {
+    background: transparent;
+    color: #9eb0c9;
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    color: #71819b;
+    padding: 50px 20px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    header {
+        padding: 15px 20px;
+    }
+
+    nav a {
+        margin-left: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚓 FiveM Ansøgninger</div>
+
+    <nav>
+        <a href="#stillinger">Stillinger</a>
+        <a href="#admin">Admin</a>
+    </nav>
+</header>
+
+
+<div class="hero">
+
+    <span>REKRUTTERING</span>
+
+    <h1>Bliv en del af ledelsen</h1>
+
+    <p>
+        Her kan du sende din ansøgning til en af vores ledige stillinger.
+        Alle ansøgninger bliver behandlet af ledelsen.
+    </p>
+
+</div>
+
+
+<section id="stillinger">
+
+    <h2>📋 Ledige stillinger</h2>
+
+    <div class="roles">
+
+        <div class="role">
+            <h3>👔 HR-leder</h3>
+
+            <p>
+                Ansvar for HR, medarbejdere, rekruttering,
+                trivsel og udvikling.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('HR-leder')">
+                Ansøg som HR-leder
+            </button>
+        </div>
+
+
+        <div class="role">
+
+            <h3>🚒 Beredskabsleder</h3>
+
+            <p>
+                Ansvar for beredskab, planlægning,
+                ledelse og koordinering.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('Beredskabsleder')">
+                Ansøg som beredskabsleder
+            </button>
+
+        </div>
+
+
+        <div class="role">
+
+            <h3>🎯 AKS-træner</h3>
+
+            <p>
+                Ansvar for træning og oplæring
+                inden for AKS.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('AKS-træner')">
+                Ansøg som AKS-træner
+            </button>
+
+        </div>
+
+
+        <div class="role">
+
+            <h3>🎓 Elevtræner</h3>
+
+            <p>
+                Ansvar for oplæring og udvikling
+                af nye elever.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('Elevtræner')">
+                Ansøg som elevtræner
+            </button>
+
+        </div>
+
+
+        <div class="role">
+
+            <h3>🛡️ Romeotræner</h3>
+
+            <p>
+                Ansvar for træning og udvikling
+                af Romeo-enheder.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('Romeotræner')">
+                Ansøg som Romeotræner
+            </button>
+
+        </div>
+
+
+        <div class="role">
+
+            <h3>🏍️ MC-træner</h3>
+
+            <p>
+                Ansvar for træning og oplæring
+                af MC-enheder.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('MC-træner')">
+                Ansøg som MC-træner
+            </button>
+
+        </div>
+
+
+        <div class="role">
+
+            <h3>👥 Civiltræner</h3>
+
+            <p>
+                Ansvar for træning og udvikling
+                af civil-roller.
+            </p>
+
+            <button class="apply-btn"
+                onclick="openApplication('Civiltræner')">
+                Ansøg som Civiltræner
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="applicationSection" class="hidden">
+
+    <div class="panel">
+
+        <button class="back" onclick="closeApplication()">
+            ← Tilbage
+        </button>
+
+        <h2 id="applicationTitle">
+            Ansøgning
+        </h2>
+
+        <form id="applicationForm">
+
+            <input type="hidden" id="role">
+
+            <label>
+                Dit navn *
+                <input id="name" required>
+            </label>
+
+
+            <label>
+                Discord-navn *
+                <input id="discord" required>
+            </label>
+
+
+            <label>
+                Alder *
+                <input id="age" required>
+            </label>
+
+
+            <label>
+                Hvorfor søger du denne rolle? *
+                <textarea id="why" required></textarea>
+            </label>
+
+
+            <label>
+                Hvilken erfaring har du? *
+                <textarea id="experience" required></textarea>
+            </label>
+
+
+            <label>
+                Hvor aktiv kan du være? *
+                <textarea id="activity" required></textarea>
+            </label>
+
+
+            <label>
+                Har du andet, vi skal vide?
+                <textarea id="extra"></textarea>
+            </label>
+
+
+            <button class="submit" type="submit">
+                📨 Send ansøgning
+            </button>
+
+        </form>
+
+        <div id="formMessage" class="message"></div>
+
+    </div>
+
+</section>
+
+
+<section id="admin">
+
+    <div class="panel">
+
+        <h2>🔐 Admin-panel</h2>
+
+        <div id="loginArea" class="admin-login">
+
+            <p style="color:#aebbd0;margin-bottom:20px;">
+                Log ind for at se og behandle ansøgninger.
+            </p>
+
+            <form id="loginForm">
+
+                <label>
+                    Brugernavn
+                    <input id="adminUsername" required>
+                </label>
+
+
+                <label>
+                    Adgangskode
+                    <input id="adminPassword"
+                           type="password"
+                           required>
+                </label>
+
+
+                <button class="submit">
+                    🔐 Log ind
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div id="dashboard" class="hidden">
+
+            <div class="admin-tools">
+
+                <strong>
+                    Ansøgninger:
+                    <span id="applicationCount">0</span>
+                </strong>
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        Alle
+                    </option>
+
+                    <option value="afventer">
+                        Afventer
+                    </option>
+
+                    <option value="accepteret">
+                        Accepteret
+                    </option>
+
+                    <option value="afvist">
+                        Afvist
+                    </option>
+
+                </select>
+
+
+                <button onclick="showApplications()">
+                    🔄 Opdater
+                </button>
+
+
+                <button class="logout"
+                        onclick="logout()">
+                    Log ud
+                </button>
+
+            </div>
+
+
+            <div id="applicationsList"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    FiveM Ansøgningssystem<br>
+    Ansøgninger behandles af ledelsen.
+
+</footer>
+
+
+<script>
+
+/* ================================
+   ANSØGNINGER
+================================ */
+
+let selectedRole = "";
+
+
+function openApplication(role) {
+
+    selectedRole = role;
+
+    document.getElementById("role").value = role;
+
+    document.getElementById("applicationTitle").innerText =
+        "Ansøg som " + role;
+
+    document
+        .getElementById("applicationSection")
+        .classList.remove("hidden");
+
+    document
+        .getElementById("applicationSection")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+}
+
+
+function closeApplication() {
+
+    document
+        .getElementById("applicationSection")
+        .classList.add("hidden");
+
+}
+
+
+/* ================================
+   SEND ANSØGNING
+================================ */
+
+document
+.getElementById("applicationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const application = {
+
+        id: Date.now(),
+
+        role:
+            document.getElementById("role").value,
+
+        name:
+            document.getElementById("name").value,
+
+        discord:
+            document.getElementById("discord").value,
+
+        age:
+            document.getElementById("age").value,
+
+        why:
+            document.getElementById("why").value,
+
+        experience:
+            document.getElementById("experience").value,
+
+        activity:
+            document.getElementById("activity").value,
+
+        extra:
+            document.getElementById("extra").value,
+
+        status: "afventer",
+
+        date:
+            new Date().toLocaleString("da-DK")
+
+    };
+
+
+    let applications =
+        JSON.parse(
+            localStorage.getItem("fivemApplications")
+        ) || [];
+
+
+    applications.push(application);
+
+
+    localStorage.setItem(
+        "fivemApplications",
+        JSON.stringify(applications)
+    );
+
+
+    document.getElementById("formMessage").innerHTML =
+        "✅ Din ansøgning er sendt og afventer behandling.";
+
+
+    document.getElementById("applicationForm").reset();
+
+});
+
+
+/* ================================
+   ADMIN LOGIN
+================================ */
+
+/*
+    SKIFT DISSE OPLYSNINGER
+*/
+
+const ADMIN_USERNAME = "Lucas Friis";
+
+const ADMIN_PASSWORD = "0208";
+
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const username =
+        document.getElementById("adminUsername").value;
+
+    const password =
+        document.getElementById("adminPassword").value;
+
+
+    if (
+        username === ADMIN_USERNAME &&
+        password === ADMIN_PASSWORD
+    ) {
+
+        localStorage.setItem(
+            "adminLoggedIn",
+            "true"
+        );
+
+
+        document
+            .getElementById("loginArea")
+            .classList.add("hidden");
+
+
+        document
+            .getElementById("dashboard")
+            .classList.remove("hidden");
+
+
+        showApplications();
+
+    }
+
+    else {
+
+        alert(
+            "❌ Forkert brugernavn eller adgangskode."
+        );
+
+    }
+
+});
+
+
+/* ================================
+   VIS ANSØGNINGER
+================================ */
+
+function showApplications() {
+
+    let applications =
+        JSON.parse(
+            localStorage.getItem("fivemApplications")
+        ) || [];
+
+
+    const filter =
+        document.getElementById("statusFilter").value;
+
+
+    if (filter !== "all") {
+
+        applications =
+            applications.filter(
+                app => app.status === filter
+            );
+
+    }
+
+
+    document.getElementById(
+        "applicationCount"
+    ).innerText = applications.length;
+
+
+    const container =
+        document.getElementById(
+            "applicationsList"
+        );
+
+
+    if (applications.length === 0) {
+
+        container.innerHTML =
+            "<p style='color:#9eb0c9;'>Ingen ansøgninger fundet.</p>";
+
+        return;
+
+    }
+
+
+    container.innerHTML = "";
+
+
+    applications
+        .slice()
+        .reverse()
+        .forEach(application => {
+
+            const div =
+                document.createElement("div");
+
+            div.className =
+                "application";
+
+
+            let statusClass =
+                "waiting";
+
+            if (
+                application.status ===
+                "accepteret"
+            ) {
+
+                statusClass =
+                    "accepted";
+
+            }
+
+
+            if (
+                application.status ===
+                "afvist"
+            ) {
+
+                statusClass =
+                    "rejected";
+
+            }
+
+
+            div.innerHTML = `
+
+                <h3>
+
+                    ${escapeHTML(application.role)}
+
+                    <span class="status ${statusClass}">
+                        ${escapeHTML(application.status)}
+                    </span>
+
+                </h3>
+
+
+                <p>
+                    <strong>Navn:</strong>
+                    ${escapeHTML(application.name)}
+                </p>
+
+
+                <p>
+                    <strong>Discord:</strong>
+                    ${escapeHTML(application.discord)}
+                </p>
+
+
+                <p>
+                    <strong>Alder:</strong>
+                    ${escapeHTML(application.age)}
+                </p>
+
+
+                <p>
+                    <strong>Sendt:</strong>
+                    ${escapeHTML(application.date)}
+                </p>
+
+
+                <hr style="
+                    border:0;
+                    border-top:1px solid #293752;
+                    margin:15px 0;
+                ">
+
+
+                <p>
+                    <strong>Hvorfor søger personen?</strong>
+                </p>
+
+                <div class="application-text">
+                    ${escapeHTML(application.why)}
+                </div>
+
+
+                <p>
+                    <strong>Erfaring:</strong>
+                </p>
+
+                <div class="application-text">
+                    ${escapeHTML(application.experience)}
+                </div>
+
+
+                <p>
+                    <strong>Aktivitet:</strong>
+                </p>
+
+                <div class="application-text">
+                    ${escapeHTML(application.activity)}
+                </div>
+
+
+                ${
+                    application.extra
+                    ?
+                    `
+                    <p>
+                        <strong>Ekstra:</strong>
+                    </p>
+
+                    <div class="application-text">
+                        ${escapeHTML(application.extra)}
+                    </div>
+                    `
+                    :
+                    ""
+                }
+
+
+                <div class="actions">
+
+                    <button
+                        class="accept"
+                        onclick="updateStatus(
+                            ${application.id},
+                            'accepteret'
+                        )">
+
+                        ✅ Accepter
+
+                    </button>
+
+
+                    <button
+                        class="reject"
+                        onclick="updateStatus(
+                            ${application.id},
+                            'afvist'
+                        )">
+
+                        ❌ Afvis
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            container.appendChild(div);
+
+        });
+
+}
+
+
+/* ================================
+   ACCEPTER / AFVIS
+================================ */
+
+function updateStatus(id, status) {
+
+    let applications =
+        JSON.parse(
+            localStorage.getItem("fivemApplications")
+        ) || [];
+
+
+    const application =
+        applications.find(
+            app => app.id === id
+        );
+
+
+    if (!application) {
+        return;
+    }
+
+
+    if (status === "afvist") {
+
+        const reason =
+            prompt(
+                "Skriv en begrundelse for afvisningen:"
+            );
+
+
+        if (reason !== null) {
+
+            application.reason = reason;
+
+        }
+
+    }
+
+
+    application.status = status;
+
+
+    localStorage.setItem(
+        "fivemApplications",
+        JSON.stringify(applications)
+    );
+
+
+    showApplications();
+
+}
+
+
+/* ================================
+   LOG UD
+================================ */
+
+function logout() {
+
+    localStorage.removeItem(
+        "adminLoggedIn"
+    );
+
+
+    document
+        .getElementById("dashboard")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("loginArea")
+        .classList.remove("hidden");
+
+}
+
+
+/* ================================
+   STATUS FILTER
+================================ */
+
+document
+.getElementById("statusFilter")
+.addEventListener(
+    "change",
+    showApplications
+);
+
+
+/* ================================
+   CHECK LOGIN
+================================ */
+
+if (
+    localStorage.getItem(
+        "adminLoggedIn"
+    ) === "true"
+) {
+
+    document
+        .getElementById("loginArea")
+        .classList.add("hidden");
+
+
+    document
+        .getElementById("dashboard")
+        .classList.remove("hidden");
+
+
+    showApplications();
+
+}
+
+
+/* ================================
+   SIKKER VISNING AF TEKST
+================================ */
+
+function escapeHTML(text) {
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        text ?? "";
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
